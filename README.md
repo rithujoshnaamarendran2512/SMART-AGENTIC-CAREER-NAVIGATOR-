@@ -176,95 +176,15 @@ and can run individual agents or the complete chain.
 - [VS Code](https://code.visualstudio.com/)
 - A [Supabase](https://supabase.com/) account (free tier works)
 
-### Step 1: Create the Project
-
-1. Open VS Code
-2. Open a terminal (`Ctrl+` `` ` `` or `View → Terminal`)
-3. Create a new folder and navigate into it:
+### Step 1: Clone & Install Dependencies
 
 ```bash
-mkdir agentic-career-navigator
-cd agentic-career-navigator
-```
-
-### Step 2: Initialize the Project
-
-```bash
-npm create vite@latest . -- --template react-ts
-```
-
-When prompted, select "React" and "TypeScript".
-
-Then install dependencies:
-
-```bash
+git clone https://github.com/rithujoshnaamarendran2512/SMART-AGENTIC-CAREER-NAVIGATOR-.git
+cd SMART-AGENTIC-CAREER-NAVIGATOR-
 npm install
-npm install @supabase/supabase-js lucide-react
-npm install -D tailwindcss postcss autoprefixer
-npx tailwindcss init -p
 ```
 
-### Step 3: Create the File Structure
-
-Create the following folders and files in VS Code (use the Explorer sidebar or terminal):
-
-```bash
-mkdir -p src/agents src/components src/pages src/hooks src/lib
-mkdir -p supabase/migrations
-```
-
-Now create each file listed in the **Project Structure** above and paste the
-corresponding code from this project into each file.
-
-### Step 4: Configure Tailwind CSS
-
-**`tailwind.config.js`** — replace with:
-
-```js
-/** @type {import('tailwindcss').Config} */
-export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
-  theme: { extend: {} },
-  plugins: [],
-}
-```
-
-**`src/index.css`** — replace with:
-
-```css
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-```
-
-### Step 5: Configure Vite
-
-**`vite.config.ts`** — replace with:
-
-```ts
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import { fileURLToPath, URL } from 'node:url'
-
-export default defineConfig({
-  plugins: [react()],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-    },
-  },
-})
-```
-
-Add this to your `tsconfig.app.json` under `compilerOptions`:
-
-```json
-"paths": {
-  "@/*": ["./src/*"]
-}
-```
-
-### Step 6: Set Up Supabase
+### Step 2: Set Up Supabase
 
 1. Go to [supabase.com](https://supabase.com/) and create a new project
 2. In the SQL Editor, run the two SQL files from `supabase/migrations/`:
@@ -285,7 +205,7 @@ VITE_SUPABASE_ANON_KEY=your-anon-key-here
    - Make sure **Email auth** is enabled
    - Turn **OFF** "Confirm email" (so users can sign in immediately)
 
-### Step 7: Run the Project
+### Step 3: Run the Project
 
 ```bash
 npm run dev
