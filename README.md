@@ -376,45 +376,6 @@ The agent logic does not change — only the data source.
 
 ---
 
-## Testing with the Sample User
-
-Use this example to test the system:
-
-- **Name:** Rithu Joshna
-- **Education:** B.Sc. Computer Science
-- **Skills:** Python (4), Java (3), SQL (3), HTML (3), CSS (3), C (2), C++ (2), Git (3), Pandas (3), Scikit-learn (2), Flask (2), JavaScript (2), SQLite (2)
-- **Interests:** Artificial Intelligence, Machine Learning, Software Development, Data Science
-- **Goal:** Find a suitable technology career and identify required skills
-
-**Expected top recommendations:** Python Developer, Data Analyst, Machine Learning Engineer
-
----
-
-## Viva Preparation — Key Questions
-
-### What is Agentic AI?
-AI systems composed of multiple specialized agents that each handle a specific task and collaborate to produce a final result — unlike a single chatbot that tries to do everything.
-
-### How do agents communicate?
-Each agent produces a typed output (a structured object) that becomes the input for the next agent. The Orchestrator module coordinates the pipeline.
-
-### How is career compatibility calculated?
-A weighted scoring formula across 5 factors: Skill Match (40%), Interest Match (20%), Education Match (15%), Experience Match (15%), Industry Demand (10%).
-
-### How is a skill gap identified?
-By comparing the user's proficiency level (1-5) against the required level for a target career. The difference determines the gap category.
-
-### How does real-time skill evolution work?
-The Progress Agent continuously compares current skills, industry requirements, and target career requirements. When progress changes, it recalculates gaps, readiness, and recommendations.
-
-### What happens if industry data changes?
-The Trend Agent processes updated data from the `industry_trends` table. New emerging skills are prioritized in learning recommendations and the roadmap.
-
-### Why TypeScript instead of Python/Flask?
-The original spec suggested Flask/Python, but this implementation uses a modern web stack (React + TypeScript + Supabase) for a richer, interactive UI. The multi-agent architecture and scoring logic are identical in concept.
-
----
-
 ## Future Enhancements
 
 - LLM-powered agents (GPT/Claude integration)
